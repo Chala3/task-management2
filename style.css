@@ -1,0 +1,338 @@
+/* 1. Basic Reset */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* 2. CSS Variables */
+
+:root {
+    --blue: #2878c7;
+    --dark: #222;
+    --white: #ffffff;
+    --background: #f4f6f9;
+    --gray: #777;
+    --border: #dddddd;
+    --green: #28a745;
+    --red: #dc3545;
+    --yellow: #ffc107;
+    --space: 15px;
+    --radius: 8px;
+}
+
+
+/* 3. General Styling */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    color: var(--dark);
+}
+
+section {
+    margin: 20px;
+    padding: 20px;
+    background-color: var(--white);
+    border-radius: var(--radius);
+}
+
+p {
+    color: var(--gray);
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* 4. Header and Navigation */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    padding: 15px 25px;
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+header h1 {
+    color: var(--white);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+}
+
+nav > ul > li > a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--yellow);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile p {
+    color: var(--white);
+}
+
+.profile img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* 5. Dashboard */
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space);
+}
+
+.stats article {
+    padding: 20px;
+    text-align: center;
+    background-color: #eaf3ff;
+    border-radius: var(--radius);
+}
+
+.stats h3 {
+    color: var(--blue);
+    font-size: 25px;
+}
+
+
+/* 6. Forms */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    padding: 15px;
+}
+
+legend {
+    font-weight: bold;
+}
+
+label {
+    margin-top: 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+/* Checkbox should not take full width */
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: var(--blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--blue);
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #185b99;
+}
+
+
+/* 7. Task List */
+
+.tasks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space);
+}
+
+.task-card {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--white);
+}
+
+.task-card button {
+    margin-top: 10px;
+}
+
+.task-card.completed {
+    background-color: #f0fff4;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+    color: var(--gray);
+}
+
+
+/* 8. Priority Colors */
+
+.low {
+    color: var(--green);
+}
+
+.medium {
+    color: #b8860b;
+}
+
+.high {
+    color: var(--red);
+}
+
+
+/* 9. Status Colors */
+
+.done {
+    color: var(--green);
+}
+
+.progress {
+    color: #b8860b;
+}
+
+.pending {
+    color: var(--red);
+}
+
+.delete {
+    background-color: var(--red);
+}
+
+.delete:hover {
+    background-color: #a71d2a;
+}
+
+
+/* 10. Categories */
+
+.categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space);
+}
+
+.categories article {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+}
+
+
+/* 11. Footer */
+
+footer {
+    padding: 20px;
+    background-color: #222;
+    color: var(--white);
+    text-align: center;
+}
+
+footer h3 {
+    color: var(--white);
+}
+
+footer p {
+    color: #dddddd;
+}
+
+footer a {
+    color: var(--white);
+}
+
+footer a:hover {
+    color: var(--yellow);
+}
+
+
+/* 12. Tablet Screen */
+
+@media (min-width: 768px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tasks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    form {
+        max-width: 700px;
+    }
+
+}
+
+
+/* 13. Desktop Screen */
+
+@media (min-width: 1024px) {
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tasks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+}
